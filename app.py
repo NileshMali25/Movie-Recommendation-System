@@ -7,7 +7,7 @@ import streamlit as st
 # =============================
 
 # LOCAL DEVELOPMENT
-API_BASE = "http://127.0.0.1:8000"
+API_BASE = "https://movie-recommendation-system-w8aa.onrender.com" or "http://127.0.0.1:8000"
 
 # For deployed backend, use:
 # API_BASE = "https://movie-rec-466x.onrender.com"
