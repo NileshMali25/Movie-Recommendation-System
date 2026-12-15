@@ -4,7 +4,7 @@ A Machine Learning-based Movie Recommendation System that helps users discover m
 
 ## 🚀 Live Demo
 
-[**Click Here to Explore the Movie Recommendation System**](https://movie-recommendation-system-dq6hdnexgtbtwcmmgbezyv.streamlit.app/)
+[**Click Here to Explore the Movie Recommendation System**](https://movie-recommender-frontend-asv8.onrender.com/?view=home)
 
 ## 📌 Project Overview
 
