@@ -116,13 +116,7 @@ Replace `your_tmdb_api_key` with your own TMDB API key.
 python -m uvicorn main:app --reload --port 8000
 ```
 
-### 8. Run the Streamlit Frontend
 
-Open another terminal and execute:
-
-```bash
-streamlit run app.py
-```
 
 ## 🔑 API Integration
 
