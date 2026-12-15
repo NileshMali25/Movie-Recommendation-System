@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Recommender</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop when sidebar drawer is open -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar (matches Streamlit st.sidebar) -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Menu">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <h2 class="sidebar-heading">🎬 Menu</h2>
+          <button
+            type="button"
+            class="icon-btn sidebar-close-btn"
+            id="sidebarCollapseBtn"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          >
+            ‹
+          </button>
+        </div>
+
+        <button type="button" class="st-btn st-btn-full" id="sidebarHomeBtn">
+          🏠 Home
+        </button>
+
+        <hr class="st-divider" />
+
+        <h3 class="sidebar-subheading">🏠 Home Feed (only home)</h3>
+
+        <div class="st-field">
+          <label class="st-label" for="homeCategorySelect">Category</label>
+          <div class="st-select-wrap">
+            <select class="st-select" id="homeCategorySelect">
+              <option value="trending" selected>trending</option>
+              <option value="popular">popular</option>
+              <option value="top_rated">top_rated</option>
+              <option value="now_playing">now_playing</option>
+              <option value="upcoming">upcoming</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="st-field">
+          <div class="slider-header">
+            <label class="st-label" for="gridColsSlider">Grid columns</label>
+            <span class="slider-value" id="gridColsValue">6</span>
+          </div>
+          <input
+            type="range"
+            class="st-slider"
+            id="gridColsSlider"
+            min="4"
+            max="8"
+            step="1"
+            value="6"
+          />
+          <div class="slider-ticks" aria-hidden="true">
+            <span>4</span>
+            <span>8</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-toolbar">
+        <button
+          type="button"
+          class="icon-btn sidebar-open-btn"
+          id="sidebarExpandBtn"
+          title="Open sidebar"
+          aria-label="Open sidebar"
+        >
+          ›
+        </button>
+      </header>
+
+      <main class="block-container">
+        <!-- App Header -->
+        <header class="app-header">
+          <h1 class="app-title">🎬 Movie Recommender</h1>
+          <div class="small-muted">
+            Type keyword → dropdown suggestions + matching results
+            → open → details + recommendations
+          </div>
+        </header>
+
+        <hr class="st-divider" />
+
+        <!-- VIEW: HOME -->
+        <section id="homeView" class="view-section">
+          <div class="st-field search-field">
+            <label class="st-label" for="searchInput">
+              Search by movie title (keyword)
+            </label>
+            <div class="search-input-wrap">
+              <input
+                type="text"
+                class="st-input"
+                id="searchInput"
+                placeholder="Type: avenger, batman, love..."
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="clear-input-btn hidden"
+                id="clearSearchBtn"
+                title="Clear search"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <hr class="st-divider" />
+
+          <!-- Search Mode Container -->
+          <div id="searchModeContainer" class="hidden">
+            <div id="searchStatus"></div>
+
+            <div id="suggestionsContainer" class="st-field suggestions-field hidden">
+              <label class="st-label" for="suggestionsSelect">Suggestions</label>
+              <div class="st-select-wrap">
+                <select class="st-select" id="suggestionsSelect">
+                  <option value="">-- Select a movie --</option>
+                </select>
+              </div>
+            </div>
+
+            <h3 class="section-heading" id="searchResultsHeading">Results</h3>
+            <div id="searchResultsGrid"></div>
+          </div>
+
+          <!-- Home Feed Mode Container -->
+          <div id="homeFeedContainer">
+            <h3 class="section-heading" id="homeFeedHeading">🏠 Home — Trending</h3>
+            <div id="homeFeedContent"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: DETAILS -->
+        <section id="detailsView" class="view-section hidden">
+          <div class="details-topbar">
+            <h3 class="section-heading">📄 Movie Details</h3>
+            <button type="button" class="st-btn" id="backToHomeBtn">
+              ← Back to Home
+            </button>
+          </div>
+
+          <div id="detailsContent"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
